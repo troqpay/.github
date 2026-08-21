@@ -4,7 +4,7 @@
 
 **Sell locally. Get paid globally.**
 
-Local payments, global operations, and intelligence in one platform.
+Local payments, global operations, and intelligence on one platform.
 
 [Website](https://troqpay.com) · [Documentation](https://docs.troqpay.com) · [App](https://app.troqpay.com) · [SDK](https://github.com/troqpay/sdk) · [Agent plugin](https://github.com/troqpay/agent-plugin)
 
@@ -12,16 +12,23 @@ Local payments, global operations, and intelligence in one platform.
 
 ---
 
-TroqPay helps companies turn demand in new markets into sales without rebuilding their financial operations country by country. Start with payment links, scale with the API, and keep payments, balances, status, and reconciliation in one place.
+Expanding into a new market should not mean rebuilding your financial operation from scratch. TroqPay brings local payments, global movement, balances, and reconciliation into one place. Start with a payment link and move to the API when you need more control.
 
-## One platform to sell, operate, and grow
+## Sell, operate, and grow
 
-| Sell locally | Operate globally | Decide with data |
-| --- | --- | --- |
-| Accept the payment methods customers already use through hosted checkout, payment links, API, and webhooks. | Send and receive funds across enabled markets, access virtual accounts, and manage digital balances from one operation. | Use Elisa to connect revenue, conversion, costs, and operational signals to clear next steps. |
-| Pix in Brazil and SPEI in Mexico. | Global payments in BRL, USD, EUR, ARS, and MXN; virtual accounts in USD and EUR; wallets in USDC and USDT. | Compare markets and offers, find stalled revenue, and understand where to focus next. |
+### Sell locally
 
-Product and market availability varies by eligibility and partner coverage.
+Accept the payment methods customers already use through hosted checkout, payment links, API, and webhooks. TroqPay supports Pix in Brazil and SPEI in Mexico.
+
+### Operate globally
+
+Use TroqPay to send and receive funds in BRL, USD, EUR, ARS, and MXN, access virtual accounts in USD and EUR, and manage balances in USDC and USDT.
+
+### Decide with data
+
+Elisa brings revenue, conversion, costs, and operational signals together so teams can see what deserves attention next.
+
+Availability depends on the product, market, eligibility, and partner coverage.
 
 ## Built for developers and AI agents
 
@@ -50,10 +57,6 @@ const checkout = await troqpay.checkouts.create(
     amount: 12990,
     description: "Pro plan",
     externalId: "order_1001",
-    customer: {
-      name: "Maria Silva",
-      email: "maria@example.com",
-    },
   },
   {
     idempotencyKey: "order_1001",
@@ -63,14 +66,13 @@ const checkout = await troqpay.checkouts.create(
 console.log(checkout.checkoutUrl);
 ```
 
-Keep `trq_test_` and `trq_live_` API keys on the server. Never expose them in browser or mobile client code.
+TroqPay API keys are private credentials. Store them securely in your server environment and never include them in frontend or mobile app code.
 
 ## Start building
 
-1. Create an account at [app.troqpay.com](https://app.troqpay.com).
-2. Generate a test API key.
-3. Follow the [quickstart](https://docs.troqpay.com/quickstart) to receive your first `checkout.paid` webhook.
-4. Explore the [API reference](https://docs.troqpay.com/api-reference) and the public repositories below.
+1. Create an account and generate a test API key at [app.troqpay.com](https://app.troqpay.com).
+2. Follow the [quickstart](https://docs.troqpay.com/quickstart) to receive your first `checkout.paid` webhook.
+3. Explore the [API reference](https://docs.troqpay.com/api-reference) and the public repositories below.
 
 ## Public repositories
 
