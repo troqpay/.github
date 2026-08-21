@@ -2,25 +2,37 @@
 
 # TroqPay
 
-**Venda com Pix. Receba em Stablecoin ou BRL.**
+**Sell locally. Get paid globally.**
 
-Infraestrutura de pagamentos para devs, agentes de IA e quem constrói rápido.
+Local payments, global operations, and intelligence in one platform.
 
-[Site](https://troqpay.com) · [Documentação](https://docs.troqpay.com) · [App](https://app.troqpay.com) · [SDK](https://www.npmjs.com/package/@troqpay/sdk)
+[Website](https://troqpay.com) · [Documentation](https://docs.troqpay.com) · [App](https://app.troqpay.com) · [SDK](https://github.com/troqpay/sdk) · [Agent plugin](https://github.com/troqpay/agent-plugin)
 
 </div>
 
 ---
 
-A TroqPay deixa você cobrar com Pix a partir do seu próprio backend, acompanhar cada cobrança em tempo real e receber em BRL ou em stablecoin. Saldo, webhooks e saques numa API só.
+TroqPay helps companies turn demand in new markets into sales without rebuilding their financial operations country by country. Start with payment links, scale with the API, and keep payments, balances, status, and reconciliation in one place.
 
-## O que você encontra aqui
+## One platform to sell, operate, and grow
 
-- **SDK JavaScript/TypeScript** ([`@troqpay/sdk`](https://www.npmjs.com/package/@troqpay/sdk)): crie checkouts, leia saldo e trate webhooks com poucas linhas.
-- **Plugin para agentes (MCP)**: servidor MCP oficial para o Codex e o Claude integrarem a TroqPay direto no seu fluxo de IA.
-- **Documentação**: guias, referência da API e exemplos em [docs.troqpay.com](https://docs.troqpay.com).
+| Sell locally | Operate globally | Decide with data |
+| --- | --- | --- |
+| Accept the payment methods customers already use through hosted checkout, payment links, API, and webhooks. | Send and receive funds across enabled markets, access virtual accounts, and manage digital balances from one operation. | Use Elisa to connect revenue, conversion, costs, and operational signals to clear next steps. |
+| Pix in Brazil and SPEI in Mexico. | Global payments in BRL, USD, EUR, ARS, and MXN; virtual accounts in USD and EUR; wallets in USDC and USDT. | Compare markets and offers, find stalled revenue, and understand where to focus next. |
 
-## Integre em poucas linhas
+Product and market availability varies by eligibility and partner coverage.
+
+## Built for developers and AI agents
+
+- **[JavaScript/TypeScript SDK](https://github.com/troqpay/sdk)** — create checkouts, retrieve balances, and automate payment flows with [`@troqpay/sdk`](https://www.npmjs.com/package/@troqpay/sdk).
+- **[Agent plugin](https://github.com/troqpay/agent-plugin)** — official MCP server and plugin for Codex, Claude, and other MCP clients.
+- **[Documentation](https://docs.troqpay.com)** — quickstarts, API reference, checkout flows, webhooks, and integration guides.
+- **[LLM-friendly documentation](https://troqpay.com/llms.txt)** — structured product context for AI tools.
+
+## Quickstart
+
+Install the SDK in a backend application:
 
 ```bash
 npm install @troqpay/sdk
@@ -29,71 +41,52 @@ npm install @troqpay/sdk
 ```ts
 import { Troqpay } from "@troqpay/sdk";
 
-const troqpay = new Troqpay({ apiKey: process.env.TROQPAY_API_KEY! });
+const troqpay = new Troqpay({
+  apiKey: process.env.TROQPAY_API_KEY!,
+});
 
 const checkout = await troqpay.checkouts.create(
   {
-    amount: 12990, // R$ 129,90, em centavos
-    description: "Plano Pro",
+    amount: 12990,
+    description: "Pro plan",
     externalId: "order_1001",
-    customer: { name: "Maria Silva", email: "maria@example.com" },
+    customer: {
+      name: "Maria Silva",
+      email: "maria@example.com",
+    },
   },
-  { idempotencyKey: "order_1001" }
+  {
+    idempotencyKey: "order_1001",
+  }
 );
 
-// Mostre o Pix para quem vai pagar:
-console.log(checkout.pix.copyPaste);
-console.log(checkout.pix.qrCodeUrl);
+console.log(checkout.checkoutUrl);
 ```
 
-Quando o pagamento cair, você recebe o evento `checkout.paid` por webhook:
+Keep `trq_test_` and `trq_live_` API keys on the server. Never expose them in browser or mobile client code.
 
-```json
-{
-  "type": "checkout.paid",
-  "data": {
-    "checkout": {
-      "id": "chk_4a8b3c1d5e6f2a9b0c1d",
-      "status": "PAID",
-      "amount": 12990,
-      "currency": "BRL",
-      "externalId": "order_1001"
-    }
-  }
-}
-```
+## Start building
 
-Prefere HTTP puro? Funciona igual:
+1. Create an account at [app.troqpay.com](https://app.troqpay.com).
+2. Generate a test API key.
+3. Follow the [quickstart](https://docs.troqpay.com/quickstart) to receive your first `checkout.paid` webhook.
+4. Explore the [API reference](https://docs.troqpay.com/api-reference) and the public repositories below.
 
-```bash
-curl -X POST https://api.troqpay.com/v1/checkouts \
-  -H "Authorization: Bearer trq_test_xxx" \
-  -H "Content-Type: application/json" \
-  -H "Idempotency-Key: order_1001" \
-  -d '{ "amount": 12990, "description": "Plano Pro", "externalId": "order_1001" }'
-```
+## Public repositories
 
-## Comece agora
+- [`troqpay/sdk`](https://github.com/troqpay/sdk) — official JavaScript and TypeScript SDK.
+- [`troqpay/agent-plugin`](https://github.com/troqpay/agent-plugin) — official MCP server and agent plugin.
+- [`troqpay/.github`](https://github.com/troqpay/.github) — organization profile and community health files.
 
-1. Crie sua conta em [app.troqpay.com](https://app.troqpay.com) e gere uma chave `trq_test_`.
-2. Faça o [Quickstart](https://docs.troqpay.com/quickstart): do zero ao primeiro `checkout.paid`.
-3. Suba para produção quando estiver pronto. A URL é a mesma; é a chave que define o ambiente.
+## Links
 
-## Recursos
-
-- 🌐 Site: [troqpay.com](https://troqpay.com)
-- 📚 Docs: [docs.troqpay.com](https://docs.troqpay.com)
-- 🔑 App: [app.troqpay.com](https://app.troqpay.com)
-- 📦 SDK: [@troqpay/sdk](https://www.npmjs.com/package/@troqpay/sdk)
-
-Acompanhe a TroqPay no [Instagram](https://instagram.com/troqpay), no [LinkedIn](https://linkedin.com/company/troqpay) e no [X](https://x.com/troqpay).
+- [Website](https://troqpay.com)
+- [Documentation](https://docs.troqpay.com)
+- [App](https://app.troqpay.com)
+- [LinkedIn](https://linkedin.com/company/troqpay)
+- [Instagram](https://instagram.com/troqpay)
+- [X](https://x.com/troqpay)
 
 ---
 
-<div align="center">
-
-**TroqPay** — payment infrastructure for Brazil, built for developers and AI agents.
-Accept Pix from your backend, settle in BRL or stablecoin, and reconcile through one API.
-See the docs in English-friendly reference at [docs.troqpay.com](https://docs.troqpay.com).
-
-</div>
+TroqPay provides technology infrastructure for payments and digital assets. TroqPay is not a bank. Regulated financial services are provided by duly authorized and regulated partners, where applicable.
