@@ -2,9 +2,7 @@
 
 # TroqPay
 
-**The global account for companies and people.**
-
-Get paid in dollars and euros, hold USDC and pay anyone in 150+ countries.
+TroqPay is the global account where your money is truly yours. You get paid by clients around the world, hold USDC or EURC and pay people in other countries, all from a wallet that's only yours. It was born to give people freedom, so any person or business, wherever they are, can earn in a strong currency and take on the world as an equal.
 
 [Website](https://troqpay.com) · [Documentation](https://docs.troqpay.com) · [API reference](https://docs.troqpay.com/reference/introduction) · [SDK](https://github.com/troqpay/sdk) · [Help center](https://help.troqpay.com)
 
@@ -12,13 +10,11 @@ Get paid in dollars and euros, hold USDC and pay anyone in 150+ countries.
 
 ---
 
-TroqPay is a global account with self-custody, for people and companies. Your money doesn't sit with TroqPay: it sits in USDC on the Stellar network, in a wallet that belongs only to you or your company.
-
 ## What you can do
 
 - **Get paid in dollars and euros.** US and European account details in your name, for ACH, wire, SWIFT and SEPA transfers.
 - **Add reais and pesos.** Add Brazilian reais by Pix and Mexican pesos by SPEI from accounts in your name. It all becomes one USDC balance.
-- **Hold USDC, with optional yield.** Keep your money in USDC and choose whether to earn variable yield.
+- **Hold USDC or EURC.** Your balance stays in your own self-custody wallet on the Stellar network. Earning variable yield on USDC is optional.
 - **Pay anyone in 150+ countries.** Pay bank accounts, Pix keys and Stellar wallets, in dollars or in local currency.
 
 ## Build on TroqPay
